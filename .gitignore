@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Monitor runtime data (history databases — never commit these)
+*.db
+*.sqlite
+*.sqlite3
+monitor.db
+history/
+*.log
+
+# Local target config (keep targets.example.json, ignore personal copies)
+targets.json
+targets.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

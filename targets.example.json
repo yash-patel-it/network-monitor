@@ -1,0 +1,40 @@
+{
+  "targets": [
+    {
+      "name": "Loopback ping",
+      "type": "icmp",
+      "host": "127.0.0.1",
+      "interval": 30,
+      "timeout": 3
+    },
+    {
+      "name": "Localhost DNS",
+      "type": "dns",
+      "host": "localhost",
+      "interval": 60,
+      "timeout": 5
+    },
+    {
+      "name": "Example.com DNS",
+      "type": "dns",
+      "host": "example.com",
+      "interval": 60,
+      "timeout": 5
+    },
+    {
+      "name": "Example.com HTTPS (TCP 443)",
+      "type": "tcp",
+      "host": "example.com",
+      "port": 443,
+      "interval": 60,
+      "timeout": 5
+    },
+    {
+      "name": "Example.com HTTP",
+      "type": "http",
+      "url": "https://example.com/",
+      "interval": 60,
+      "timeout": 5
+    }
+  ]
+}
