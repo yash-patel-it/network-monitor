@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network Monitor — Live Demo | Yash Patel</title>
+<meta name="description" content="Browser demo of Yash Patel's network monitoring dashboard with live reachability checks.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><span class="badge">Live demo · Personal/lab project</span>
+<h1>Network Monitoring Dashboard</h1>
+<p class="sub">Reachability checks from your browser, latency, uptime for this session, and an event log.</p>
+<div class="notice"><strong>Honest labelling:</strong> this browser demo times HTTPS requests (CORS-limited, so it measures reachability, not status codes). The full Python monitor in the <a href="https://github.com/yash-patel-it/network-monitor">GitHub repo</a> runs TCP, DNS, HTTP and ICMP checks server-side with SQLite history. History below is simulated seed data plus your live checks this session.</div>
+</header>
+<main>
+<div class="toolbar"><button id="run" type="button">Run checks now</button>
+<label style="flex:0"><input type="checkbox" id="auto" style="width:auto"> Auto-refresh (15s)</label>
+<span id="msg" class="meta" role="status"></span></div>
+<section class="grid" id="cards" aria-label="Targets"></section>
+<h2>Latency history (ms)</h2>
+<canvas id="chart" width="1000" height="220" aria-label="Latency history chart"></canvas>
+<h2>Event log</h2>
+<div class="card log" id="log"></div>
+</main>
+<footer>Built by Yash Patel — Computer Systems Technician – Networking diploma (St. Clair College, 2025), CCNA (2025). <a href="https://yash-patel-it.github.io/portfolio/">Portfolio</a> · <a href="https://github.com/yash-patel-it">GitHub</a></footer>
+<script src="assets/app.js"></script>
+</body></html>

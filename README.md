@@ -1,5 +1,7 @@
 # Network Monitor
 
+**▶ Live demo:** https://yash-patel-it.github.io/network-monitor/ — browser reachability demo; full Python monitor below.
+
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Standard library only](https://img.shields.io/badge/dependencies-stdlib%20only-green)
 ![Tests](https://img.shields.io/badge/tests-unittest%20(offline)-brightgreen)
@@ -208,15 +210,6 @@ calculation, up/down transition detection, and dashboard rendering/escaping.
 
 MIT — see [LICENSE](LICENSE). © 2026 Yash Patel.
 
-## Live demo (Vercel)
+## Live demo (GitHub Pages)
 
-Deployed as a Python serverless function: `api/index.py` exposes a WSGI
-app (`network_monitor/wsgi.py`) and `vercel.json` rewrites all paths to
-it. No dependencies. Serverless has no background scheduler, so checks
-run on request (concurrently, short timeouts, 30-second in-memory cache)
-against public demo targets only: example.com DNS + HTTPS, Cloudflare
-DNS (1.1.1.1 TCP 53), Google HTTPS (TCP 443). No ICMP.
-
-**Demo limitation:** history is an ephemeral `/tmp` SQLite file — uptime
-and events cover the current instance's lifetime and reset on cold
-start. `/api/status` says so too (`"demo": true`).
+Static browser demo in `docs/` (reachability checks, chart, event log) at https://yash-patel-it.github.io/network-monitor/ . The Python monitor also remains deployable via `api/index.py`.
