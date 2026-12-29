@@ -207,3 +207,16 @@ calculation, up/down transition detection, and dashboard rendering/escaping.
 ## License
 
 MIT — see [LICENSE](LICENSE). © 2026 Yash Patel.
+
+## Live demo (Vercel)
+
+Deployed as a Python serverless function: `api/index.py` exposes a WSGI
+app (`network_monitor/wsgi.py`) and `vercel.json` rewrites all paths to
+it. No dependencies. Serverless has no background scheduler, so checks
+run on request (concurrently, short timeouts, 30-second in-memory cache)
+against public demo targets only: example.com DNS + HTTPS, Cloudflare
+DNS (1.1.1.1 TCP 53), Google HTTPS (TCP 443). No ICMP.
+
+**Demo limitation:** history is an ephemeral `/tmp` SQLite file — uptime
+and events cover the current instance's lifetime and reset on cold
+start. `/api/status` says so too (`"demo": true`).
